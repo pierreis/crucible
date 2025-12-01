@@ -4,6 +4,13 @@ version = "0.1.0"
 description = "Crucible monorepo - Python + CUDA applications"
 readme = "README.md"
 requires-python = ">=3.11"
+dependencies = [
+    "pyarrow>=14.0.0",
+    "polars>=0.19.0",
+    "numpy>=1.24.0",
+    "torch>=2.0.0",
+    "optuna>=4.6.0",
+]
 
 [tool.uv.workspace]
 members = [
@@ -11,8 +18,8 @@ members = [
     "packages/*"
 ]
 
-[tool.uv]
-dev-dependencies = [
+[dependency-groups]
+dev = [
     "pytest>=7.4.0",
     "pytest-cov>=4.1.0",
     "ruff>=0.1.0",
